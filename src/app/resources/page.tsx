@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { ExternalLink, BookOpen, Code, TerminalSquare, Briefcase } from "lucide-react";
+import { resources } from "@/lib/data/resources";
 
 export default function ResourcesPage() {
   const categories = [
@@ -9,15 +10,6 @@ export default function ResourcesPage() {
     { id: "cs", name: "CS Fundamentals", icon: TerminalSquare },
     { id: "aptitude", name: "Aptitude", icon: BookOpen },
     { id: "interview", name: "Interview Prep", icon: Briefcase },
-  ];
-
-  const resources = [
-    { title: "Grokking the Coding Interview", category: "dsa", difficulty: "Medium", desc: "Comprehensive guide to algorithmic patterns." },
-    { title: "CS50: Introduction to Computer Science", category: "cs", difficulty: "Easy", desc: "Harvard's famous intro to CS course." },
-    { title: "Quantitative Aptitude Formulas", category: "aptitude", difficulty: "Easy", desc: "Cheat sheet for common quant problems." },
-    { title: "System Design Primer", category: "cs", difficulty: "Hard", desc: "Learn how to design large-scale systems." },
-    { title: "Behavioral Interview Questions", category: "interview", difficulty: "Medium", desc: "STAR method guide and common questions." },
-    { title: "NeetCode 150", category: "dsa", difficulty: "Medium", desc: "Curated list of LeetCode problems." },
   ];
 
   return (
@@ -48,8 +40,8 @@ export default function ResourcesPage() {
           {/* Resources Grid */}
           <div className="flex-1 space-y-8">
             <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-4">
-              {resources.map((res, i) => (
-                <Card key={i} className="flex flex-col">
+              {resources.map((res) => (
+                <Card key={res.id} className="flex flex-col">
                   <CardHeader className="pb-3">
                     <div className="flex justify-between items-start mb-2">
                       <Badge variant="outline" className="uppercase text-[10px]">{res.category}</Badge>
@@ -64,10 +56,9 @@ export default function ResourcesPage() {
                     <CardDescription className="line-clamp-2">{res.desc}</CardDescription>
                   </CardHeader>
                   <CardContent className="mt-auto pt-0">
-                    <Button variant="secondary" className="w-full gap-2" size="sm">
-                      Open Resource
-                      <ExternalLink className="w-4 h-4" />
-                    </Button>
+                    {res.url ? <a href={res.url} target="_blank" rel="noopener noreferrer"><Button variant="secondary" className="w-full gap-2" size="sm">
+                      Open Resource <ExternalLink className="w-4 h-4" />
+                    </Button></a> : <Button variant="secondary" className="w-full gap-2" size="sm" disabled>Coming Soon</Button>}
                   </CardContent>
                 </Card>
               ))}

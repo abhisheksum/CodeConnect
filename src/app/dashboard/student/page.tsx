@@ -71,6 +71,20 @@ export default function StudentDashboardPage() {
               </div>
             </section>
 
+            <section className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="text-xl font-bold">Core CS Progress</h2>
+                <Link href="/subjects" className="text-sm font-medium text-primary">Open roadmap</Link>
+              </div>
+              <Card>
+                <CardContent className="space-y-4 p-5">
+                  <div className="flex items-center justify-between text-sm font-medium"><span>Overall CS Progress</span><span>68%</span></div>
+                  <div className="h-2.5 w-full rounded-full bg-secondary"><div className="h-2.5 rounded-full bg-primary" style={{ width: "68%" }} /></div>
+                  <div className="grid grid-cols-2 gap-3 text-sm">{[{ name: "DSA", value: 65 }, { name: "DBMS", value: 75 }, { name: "OS", value: 60 }, { name: "CN", value: 55 }, { name: "OOP", value: 80 }, { name: "SQL", value: 70 }].map((item) => <div key={item.name} className="flex items-center justify-between"><span className="text-muted-foreground">{item.name}</span><span className="font-medium">{item.value}%</span></div>)}</div>
+                </CardContent>
+              </Card>
+            </section>
+
             {/* This Week's Tasks */}
             <section className="space-y-4">
               <div className="flex items-center justify-between">

@@ -11,6 +11,7 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/challenges", label: "Challenges" },
+  { href: "/subjects", label: "Core CS" },
   { href: "/resources", label: "Resources" },
   { href: "/community", label: "Community" },
 ];

@@ -2,6 +2,8 @@ import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Trophy, Clock, Users, Code, Activity } from "lucide-react";
+import Link from "next/link";
+import { challenges } from "@/lib/data/challenges";
 
 export default function ChallengesPage() {
   const leaderboardData = [
@@ -31,49 +33,45 @@ export default function ChallengesPage() {
             <h2 className="text-2xl font-bold tracking-tight">Active Challenge</h2>
             
             <Card className="border-primary/20 shadow-md">
-              <CardHeader>
+                <CardHeader>
                 <div className="flex justify-between items-start mb-2">
                   <Badge variant="default">Weekly DSA</Badge>
                   <span className="flex items-center text-sm font-medium text-green-600 dark:text-green-400">
                     <Activity className="w-4 h-4 mr-1" /> Open
                   </span>
                 </div>
-                <CardTitle className="text-2xl">Reverse an Array in-place</CardTitle>
+                <CardTitle className="text-2xl">{challenges[0].title}</CardTitle>
                 <CardDescription>
-                  Write a function that reverses a string. The input string is given as an array of characters. You must do this by modifying the input array in-place with O(1) extra memory.
+                  {challenges[0].description}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                   <div className="flex flex-col space-y-1">
                     <span className="text-sm text-muted-foreground flex items-center"><Activity className="w-4 h-4 mr-1"/> Difficulty</span>
-                    <span className="font-medium text-green-600">Easy</span>
+                    <span className="font-medium text-green-600">{challenges[0].difficulty}</span>
                   </div>
                   <div className="flex flex-col space-y-1">
                     <span className="text-sm text-muted-foreground flex items-center"><Code className="w-4 h-4 mr-1"/> Topic</span>
-                    <span className="font-medium">Arrays</span>
+                    <span className="font-medium">{challenges[0].topic}</span>
                   </div>
                   <div className="flex flex-col space-y-1">
                     <span className="text-sm text-muted-foreground flex items-center"><Users className="w-4 h-4 mr-1"/> Participants</span>
-                    <span className="font-medium">128</span>
+                    <span className="font-medium">{challenges[0].participants}</span>
                   </div>
                   <div className="flex flex-col space-y-1">
                     <span className="text-sm text-muted-foreground flex items-center"><Clock className="w-4 h-4 mr-1"/> Closes In</span>
                     <span className="font-medium">2d 14h</span>
                   </div>
                 </div>
-                <Button className="w-full sm:w-auto">View Challenge</Button>
+                {challenges[0].url ? <Link href={challenges[0].url} target="_blank" rel="noopener noreferrer"><Button className="w-full sm:w-auto">View Challenge</Button></Link> : <Button className="w-full sm:w-auto" disabled>Coming Soon</Button>}
               </CardContent>
             </Card>
 
             <div className="space-y-4 pt-8">
               <h3 className="text-xl font-bold">Previous Challenges</h3>
-              {[
-                { title: "Valid Parentheses", difficulty: "Easy", topic: "Stack", participants: 245 },
-                { title: "Merge K Sorted Lists", difficulty: "Hard", topic: "Linked List", participants: 89 },
-                { title: "Longest Substring Without Repeating Characters", difficulty: "Medium", topic: "Sliding Window", participants: 190 },
-              ].map((challenge, i) => (
-                <Card key={i}>
+              {challenges.slice(1).map((challenge) => (
+                <Card key={challenge.id}>
                   <CardHeader className="py-4">
                     <div className="flex justify-between items-center">
                       <div>
